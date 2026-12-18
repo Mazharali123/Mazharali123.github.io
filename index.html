@@ -1,0 +1,544 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mazhar Ali portfolio</title>
+<meta name="claude:search" content="A dark personal portfolio site for a mobile app developer working in Flutter, Android and iOS. A hero with a gradient name, an avatar ringed by orbiting skill tags, stats, an about card, skill cards, a work timeline, project cards with filters, a live clock-in app demo, credentials and contact cards. Glowing green, cyan and violet accents on a dark ground, like a modern developer portfolio.">
+<meta name="description" content="Mazhar Ali — Mobile Application Developer (Flutter, Android, iOS) from Karachi, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--bg2:#0c1220;--card:#0f1726;--line:#1c2638;--ink:#e8edf5;--mute:#93a1b5;--faint:#64728a;
+--g:#10d9a0;--c:#22d3ee;--v:#8b7bff;--grad:linear-gradient(100deg,var(--g),var(--c) 50%,var(--v))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--mute);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink);margin:0;line-height:1.1;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+b{color:var(--ink);font-weight:600}
+svg{max-width:100%}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(64px,8vw,110px) max(5vw,16px);position:relative}
+.alt{background:var(--bg2)}
+.head{text-align:center;margin-bottom:48px}
+.head small{display:inline-block;font:600 14px Inter,sans-serif;color:var(--g);border:1px solid color-mix(in srgb,var(--g) 35%,transparent);background:color-mix(in srgb,var(--g) 8%,transparent);padding:5px 14px;border-radius:999px;margin-bottom:16px}
+.head h2{font-size:clamp(32px,4.4vw,48px)}
+.head p{max-width:56ch;margin:14px auto 0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:10px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:12px;font:600 15px Inter,sans-serif;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--grad);color:#04121a;box-shadow:0 10px 30px -10px color-mix(in srgb,var(--c) 70%,transparent)}
+.btn.o{border:1px solid var(--line);color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.btn.o:hover{border-color:var(--c)}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;padding:0 max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{font:700 22px "Space Grotesk",sans-serif;color:var(--ink);margin-right:auto}
+.links{display:flex;gap:26px}
+.links a{font-weight:500;font-size:15px;color:var(--mute);transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px}
+@media(max-width:900px){.links{display:none}}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;left:-200px;top:-160px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--g) 22%,transparent),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:640px;height:640px;right:-220px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--v) 22%,transparent),transparent 65%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);opacity:.5;pointer-events:none}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;position:relative;z-index:1}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);font-size:14px;font-weight:500;color:var(--ink);margin-bottom:24px}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 var(--g);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
+.hero .hi{font:500 20px "Space Grotesk",sans-serif;color:var(--mute);margin-bottom:8px}
+.hero h1{font-size:clamp(48px,7vw,84px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.role{font:600 clamp(20px,2.4vw,28px)/1.3 "Space Grotesk",sans-serif;color:var(--ink);margin:18px 0 16px;min-height:1.3em}
+.role .typed{color:var(--c)}
+.role .typed::after{content:"";display:inline-block;width:3px;height:.9em;background:var(--c);margin-left:4px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:17px;max-width:54ch;margin-bottom:32px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.socials{display:flex;gap:12px;margin-top:32px}
+.socials a{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);background:color-mix(in srgb,var(--card) 70%,transparent);transition:border-color .2s,transform .2s,color .2s}
+.socials a:hover{border-color:var(--c);color:var(--c);transform:translateY(-3px)}
+.socials svg{width:20px;height:20px}
+
+.orbit{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed color-mix(in srgb,var(--c) 35%,transparent)}
+.ring.r2{inset:13%;border-style:solid;border-color:var(--line)}
+.spin{position:absolute;inset:0;animation:spin 40s linear infinite}
+.spin .chip{position:absolute;transform:translate(-50%,-50%)}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:600 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 8px 24px -10px #000;animation:spin 40s linear infinite reverse}
+.chip span i{width:8px;height:8px;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin .chip span{animation:none}
+.spin .chip{animation:none}
+.face{position:absolute;inset:22%;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,var(--g),var(--c),var(--v),var(--g));animation:spin 8s linear infinite}
+.face div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1b2740,#0b111d);display:grid;place-items:center;animation:spin 8s linear infinite reverse}
+.face b{font:700 clamp(48px,9vw,76px) "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.badge{position:absolute;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 18px 40px -16px #000;animation:float 5s ease-in-out infinite}
+.badge b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.badge small{font-size:12px;color:var(--mute)}
+.badge.b1{left:-4%;bottom:12%}
+.badge.b2{right:-2%;top:10%;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:900px){.hero{min-height:0}.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{max-width:380px}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-40px;position:relative;z-index:2}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.stats b{display:block;font:700 36px/1.1 "Space Grotesk",sans-serif}
+.stats span{font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.card:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));transform:translateY(-4px);box-shadow:0 20px 50px -24px color-mix(in srgb,var(--c) 45%,transparent)}
+
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.about .pic{aspect-ratio:1;border-radius:28px;padding:3px;background:var(--grad);position:relative}
+.about .pic div{height:100%;border-radius:25px;background:radial-gradient(circle at 30% 20%,#18233a,#0b111d);display:grid;place-items:center}
+.about .pic b{font:700 96px "Space Grotesk",sans-serif}
+.about .pic span{position:absolute;right:-14px;bottom:24px;background:var(--grad);color:#04121a;font:700 15px "Space Grotesk",sans-serif;padding:12px 18px;border-radius:14px;box-shadow:0 14px 30px -12px #000}
+.about h3{font-size:28px;margin-bottom:16px}
+.about p+p{margin-top:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;color:var(--ink);background:var(--bg2);border:1px solid var(--line)}
+.face div,.about .pic div{overflow:hidden}
+.face img,.about .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about .pic{max-width:320px;width:100%;margin:0 auto}}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.skills .card{padding:26px}
+.ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;color:#04121a}
+.skills h3{font-size:19px;margin-bottom:14px}
+
+.tl{position:relative;max-width:900px;margin:0 auto;padding-left:40px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--g),var(--c),var(--v))}
+.job{position:relative;padding:26px 28px;margin-bottom:20px}
+.job::before{content:"";position:absolute;left:-37px;top:32px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 0 14px var(--c)}
+.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.job h3{font-size:20px}
+.job .co{color:var(--c);font-weight:600;margin-top:4px}
+.job .when{font-size:13px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);padding:5px 12px;border-radius:999px;align-self:start}
+.job .when.now{color:#04121a;background:var(--grad);border:0}
+.job ul{margin:0 0 16px;padding-left:18px}
+.job li{margin:6px 0}
+.job li::marker{color:var(--g)}
+
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:32px}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--ink);border-color:var(--c)}
+.filters button.on{background:var(--grad);color:#04121a;border-color:transparent}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+.proj{overflow:hidden;display:flex;flex-direction:column}
+.proj.hide{display:none}
+.proj .pic{aspect-ratio:16/10;display:grid;place-items:end center;padding-top:22px;overflow:hidden;position:relative}
+.proj .pic svg{width:62%;transition:transform .4s}
+.proj:hover .pic svg{transform:translateY(-8px) scale(1.04)}
+.proj .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj .k{font-size:13px;font-weight:600;color:var(--g)}
+.proj h3{font-size:22px}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+
+.demo{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:48px;align-items:center;max-width:960px;margin:0 auto}
+.phone{width:100%;max-width:260px;aspect-ratio:9/18;background:#000;border-radius:40px;padding:10px;border:1px solid #2a3550;box-shadow:0 30px 80px -20px color-mix(in srgb,var(--c) 40%,transparent)}
+.scr{height:100%;background:#fff;border-radius:31px;overflow:hidden;display:flex;flex-direction:column;position:relative;color:#111827;font-size:13px}
+.scr .top{background:#2563eb;color:#fff;padding:30px 18px 16px;transition:background .3s}
+.scr .top.in{background:#059669}
+.scr .top.off{background:#475569}
+.clock{font:700 34px/1.1 "Space Grotesk",sans-serif}
+.st{opacity:.9}
+.punch{display:block;margin:18px auto 8px;width:112px;height:112px;border-radius:50%;border:0;background:#2563eb;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 0 0 10px #eaf1ff;transition:transform .15s,background .3s}
+.punch:active{transform:scale(.95)}
+.punch.out{background:#111827;box-shadow:0 0 0 10px #f1f4f9}
+.worked{text-align:center;color:#5b6575;min-height:20px}
+.log{list-style:none;margin:10px 12px 12px;padding:0;overflow:auto;flex:1}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:#f5f7fb;border-radius:9px;margin-bottom:6px}
+.log em{font-style:normal;font-size:11px;font-weight:600;color:#059669}
+.log em.dev{color:#b45309}
+.log .empty{background:none;color:#8a94a6;justify-content:center}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .55s ease-out}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.demo h3{font-size:26px;margin-bottom:12px}
+.steps{list-style:none;padding:0;margin:22px 0}
+.steps li{display:flex;gap:14px;align-items:center;padding:10px 0;color:var(--faint);transition:color .3s}
+.steps li i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:all .3s}
+.steps li.ok{color:var(--ink)}
+.steps li.ok i{background:var(--g);border-color:var(--g);box-shadow:0 0 14px var(--g)}
+.steps li.ok i::after{content:"";width:9px;height:5px;border:2px solid #04121a;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.steps li.wait{color:var(--ink)}
+.steps li.wait i{border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 25%,transparent)}
+.sw{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-weight:500;color:var(--ink);min-height:44px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:48px;height:27px;border-radius:999px;background:var(--g);position:relative;transition:background .2s;flex:none}
+.sw span::after{content:"";position:absolute;top:3px;left:24px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s}
+.sw input:not(:checked)+span{background:var(--faint)}
+.sw input:not(:checked)+span::after{left:3px}
+.sw input:focus-visible+span{outline:2px solid var(--c);outline-offset:3px}
+.hint{font-size:14px;color:var(--faint);margin-top:8px}
+@media(max-width:680px){.demo{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.creds .card{padding:28px}
+.creds h3{font-size:20px;margin-bottom:6px}
+.creds .num{font:700 52px/1 "Space Grotesk",sans-serif;margin:16px 0 4px}
+.creds ul{margin:12px 0 0;padding-left:18px}
+.creds li{margin:8px 0}
+.creds li::marker{color:var(--g)}
+
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;max-width:960px;margin:0 auto}
+.contact .card{padding:26px;display:flex;flex-direction:column;gap:6px}
+.contact small{color:var(--faint);font-size:13px}
+.contact .v{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.contact .act{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.contact .act a,.contact .act button{min-height:40px;padding:0 14px;border-radius:10px;font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.contact .act a:hover,.contact .act button:hover{border-color:var(--c)}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);text-align:center;font-size:14px;color:var(--faint)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="gt">Mazhar</span>.dev</a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#demo">Live demo</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn p" href="#contact">Hire me</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <div class="avail"><i></i>Available for freelance &amp; remote work</div>
+      <div class="hi">Hello, I'm</div>
+      <h1 class="gt">Mazhar Ali</h1>
+      <div class="role">I build <span class="typed" id="typed">Flutter apps</span></div>
+      <p class="lead">Mobile Application Developer with 2+ years of experience shipping apps for Android and iOS — offline-first data, camera and POS hardware, Firebase sync, and smooth store releases.</p>
+      <div class="btns">
+        <a class="btn p" href="#projects">View my work
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn o" href="#demo">Try live demo</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/Mazharali123" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+        <a href="https://www.linkedin.com/in/mazharalishaikh/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+        <a href="mailto:mazzharali2002@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="orbit" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="spin" id="spin"></div>
+      <div class="face"><div><img src="profile.jpg" alt="Mazhar Ali"></div></div>
+      <div class="badge b1"><b class="gt">2+ yrs</b><small>Experience</small></div>
+      <div class="badge b2"><b class="gt">iOS + Android</b><small>One codebase</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="band" style="padding-top:0;padding-bottom:0">
+  <div class="wrap stats">
+    <div><b class="gt"><span data-n="2">2</span>+</b><span>Years of experience</span></div>
+    <div><b class="gt"><span data-n="3">3</span></b><span>Featured apps</span></div>
+    <div><b class="gt"><span data-n="90">90</span>%</b><span>BE Software Eng.</span></div>
+    <div><b class="gt"><span data-n="10">10</span>+</b><span>Tech talks given</span></div>
+  </div>
+</div>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="head"><small>About me</small><h2>Building apps businesses <span class="gt">rely on</span></h2></div>
+    <div class="about">
+      <div class="pic"><div><img src="profile.jpg" alt="Mazhar Ali"></div><span>2+ Years</span></div>
+      <div>
+        <h3>Mobile developer from Karachi, Pakistan</h3>
+        <p>I build mobile apps in <b>Flutter</b> and <b>Kotlin</b> for businesses that depend on them every day — attendance systems, point-of-sale and booking apps.</p>
+        <p>I enjoy the hard, practical parts: apps that work <b>without internet</b>, connecting <b>cameras, scanners and printers</b>, syncing with <b>Firebase</b> and <b>Google Drive</b>, and getting builds through <b>TestFlight and the App Store</b>.</p>
+        <p>I hold a BE in Software Engineering from Mehran UET (90%), where my final-year app won Ignite funding and 2nd place at the university project expo.</p>
+        <div class="pills"><span>Flutter</span><span>Kotlin</span><span>Firebase</span><span>Offline-first</span><span>POS hardware</span><span>App Store</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <div class="head"><small>Skills</small><h2>My <span class="gt">tech stack</span></h2><p>Tools and technologies I use to design, build and ship mobile apps.</p></div>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="head"><small>Experience</small><h2>Where I've <span class="gt">worked</span></h2></div>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <div class="head"><small>Projects</small><h2>Featured <span class="gt">work</span></h2><p>Real apps solving real problems for businesses and their customers.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="on" data-f="all">All</button>
+      <button type="button" data-f="Flutter">Flutter</button>
+      <button type="button" data-f="Kotlin">Kotlin</button>
+      <button type="button" data-f="Firebase">Firebase</button>
+      <button type="button" data-f="Hardware">Hardware</button>
+    </div>
+    <div class="projects" id="proj"></div>
+  </div>
+</section>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <div class="head"><small>Live demo</small><h2>Try the app <span class="gt">yourself</span></h2><p>A simplified, working preview of the time-card flow I built. Tap the button on the phone.</p></div>
+    <div class="demo">
+      <div class="phone">
+        <div class="scr">
+          <div class="top" id="dTop">
+            <div class="st" id="dDate">Today</div>
+            <div class="clock" id="dClock">09:00</div>
+            <div class="st" id="dState">Not clocked in</div>
+          </div>
+          <button class="punch" id="punch" type="button">Clock in</button>
+          <div class="worked" id="worked"></div>
+          <ul class="log" id="log"><li class="empty">No punches yet</li></ul>
+          <div class="flash" id="flash"></div>
+        </div>
+      </div>
+      <div>
+        <h3>What happens on every punch</h3>
+        <p>Each tap runs the same steps as the real app — and it keeps working when the internet drops.</p>
+        <ul class="steps">
+          <li id="s1"><i></i>Photo captured silently</li>
+          <li id="s2"><i></i>Saved on the device (SQLite)</li>
+          <li id="s3"><i></i><span id="s3t">Synced to the cloud (Firebase)</span></li>
+        </ul>
+        <label class="sw"><input type="checkbox" id="online" checked><span></span><b id="netLbl">Internet on</b></label>
+        <p class="hint">Turn the internet off and punch again — records wait on the device and sync when you're back online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="education">
+  <div class="wrap">
+    <div class="head"><small>Credentials</small><h2>Education &amp; <span class="gt">achievements</span></h2></div>
+    <div class="creds">
+      <div class="card">
+        <h3>BE Software Engineering</h3>
+        <p>Mehran UET, Jamshoro · Class of 2024</p>
+        <div class="num gt">90%</div>
+        <p>Coursework: Android (Kotlin), REST APIs, MVVM, cloud integration, mobile performance, UI/UX.</p>
+      </div>
+      <div class="card">
+        <h3>Honors &amp; awards</h3>
+        <ul>
+          <li><b>Ignite funding</b> for Lexe, a salon registration app (2024)</li>
+          <li><b>2nd position</b> at the Mehran UET Software Project Expo (final year project)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Community</h3>
+        <ul>
+          <li>Microsoft Beta Ambassador, then Gold Ambassador</li>
+          <li>On-campus Director, Zindigi Prize</li>
+          <li>Public speaker with 10+ tech talks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="head"><small>Contact</small><h2>Let's build your <span class="gt">next app</span></h2><p>A new Flutter app, an Android app moving to iOS, an App Store release or a stubborn bug — send me a message and I'll reply within a day.</p></div>
+    <div class="contact">
+      <div class="card"><small>Email</small><span class="v">mazzharali2002@gmail.com</span>
+        <div class="act"><a href="mailto:mazzharali2002@gmail.com">Send email</a><button type="button" id="copy">Copy</button></div></div>
+      <div class="card"><small>LinkedIn</small><span class="v">mazharalishaikh</span>
+        <div class="act"><a href="https://www.linkedin.com/in/mazharalishaikh/" target="_blank" rel="noopener">Connect</a></div></div>
+      <div class="card"><small>GitHub</small><span class="v">Mazharali123</span>
+        <div class="act"><a href="https://github.com/Mazharali123" target="_blank" rel="noopener">View code</a></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 <b>Mazhar Ali</b> · Karachi, Pakistan · Flutter &amp; Android Developer</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tags = a => `<div class="tags">${a.map(t => `<span>${esc(t)}</span>`).join('')}</div>`;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // orbiting skill chips
+  const orbit = [['Flutter','#22d3ee'],['Kotlin','#8b7bff'],['Firebase','#f59e0b'],['Dart','#10d9a0'],['iOS','#e8edf5'],['SQLite','#22d3ee'],['REST API','#10d9a0'],['Android','#8b7bff']];
+  $('spin').innerHTML = orbit.map(([n, c], i) => `<div class="chip" style="left:${(50 + 46 * Math.sin(i / orbit.length * 2 * Math.PI)).toFixed(2)}%;top:${(50 - 46 * Math.cos(i / orbit.length * 2 * Math.PI)).toFixed(2)}%"><span><i style="background:${c}"></i>${n}</span></div>`).join('');
+  // keep chips upright while the ring turns
+  if (!calm) {
+    const chips = [...document.querySelectorAll('.spin .chip span')];
+    const t0 = performance.now();
+    const turn = now => { const deg = ((now - t0) / 40000 * 360) % 360; chips.forEach(s => s.style.transform = `rotate(${-deg}deg)`); requestAnimationFrame(turn); };
+    requestAnimationFrame(turn);
+  }
+
+  // nav background + active link
+  const nav = $('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 20);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  const links = [...document.querySelectorAll('#links a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+  // typing role
+  const words = ['Flutter apps', 'Android apps', 'iOS apps', 'offline-first apps', 'POS integrations'];
+  let wi = 0, ci = words[0].length, del = true;
+  const typeTick = () => {
+    if (calm) { wi = (wi + 1) % words.length; $('typed').textContent = words[wi]; return setTimeout(typeTick, 2200); }
+    if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
+    else { ci++; if (ci >= words[wi].length) { del = true; $('typed').textContent = words[wi]; return setTimeout(typeTick, 1800); } }
+    $('typed').textContent = words[wi].slice(0, Math.max(ci, 0)) || '\u200b';
+    setTimeout(typeTick, del ? 45 : 85);
+  };
+  setTimeout(typeTick, 1800);
+
+  // count-up stats
+  if (!calm) document.querySelectorAll('[data-n]').forEach(el => {
+    const end = +el.dataset.n, t0 = performance.now();
+    const step = now => { const k = Math.min((now - t0) / 1400, 1); el.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  });
+
+  // skills
+  const icon = d => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const sk = [
+    ['#22d3ee', '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>', 'Mobile development', ['Flutter','Dart','Kotlin','Java','Android SDK','iOS / Xcode','Jetpack']],
+    ['#8b7bff', '<path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>', 'Architecture', ['MVVM','BLoC','Clean architecture','Dagger / Hilt','LiveData','ViewModel']],
+    ['#10d9a0', '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>', 'Data & cloud', ['REST APIs','Retrofit','Firebase','SQLite / Room','Google Drive API','WorkManager']],
+    ['#f59e0b', '<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V4h10v4M7 14h10M8 18v3h8v-3"/>', 'Hardware integration', ['Camera','Barcode scanners','Thermal printers','Cash drawers','Bluetooth / USB']],
+    ['#22d3ee', '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>', 'Release & CI', ['Play Store','App Store / TestFlight','Git','GitHub Actions']],
+    ['#10d9a0', '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>', 'Testing & quality', ['JUnit','Espresso','Mockito','Debugging','Performance']]
+  ];
+  $('sk').innerHTML = sk.map(([c, d, h, l]) => `<div class="card"><div class="ico" style="background:${c}">${icon(d)}</div><h3>${esc(h)}</h3>${tags(l)}</div>`).join('');
+
+  // experience
+  const jobs = [
+    {when:'Present', now:1, role:'Mobile Application Developer', co:'We4Ecommerce (Exordium Solution) · Karachi', pts:[
+      'Build and maintain a cross-platform employee time-card app for Android and iOS from one Flutter codebase, with platform-specific native code where needed.',
+      'Implemented silent photo capture at clock-in, offline-first SQLite storage with Firebase sync, and scheduled Google Drive exports into per-device folders.',
+      'Ship iOS builds through TestFlight and the App Store, including an in-app update check.',
+      'Integrated POS hardware — barcode scanners, cash drawers and thermal printers — with Android point-of-sale devices over Bluetooth, Wi-Fi and USB.'],
+     tags:['Flutter','Dart','Kotlin','Firebase','SQLite','Google Drive API','Xcode']},
+    {when:'Dec 2024 – Jan 2025', role:'Android Developer Intern', co:'Intern Intelligence · Remote', pts:[
+      'Developed and improved UI screens using MVVM with LiveData and ViewModel.',
+      'Added dependency injection with Dagger / Hilt and optimised RecyclerView with DiffUtil for app stability.'],
+     tags:['Kotlin','MVVM','Hilt','DiffUtil']},
+    {when:'Jun – Aug 2024', role:'Android Developer Intern', co:'Skill Fusion · Remote', pts:[
+      'Built Android features with MVVM and LiveData, and integrated REST APIs with optimised network calls.',
+      'Used Hilt and DiffUtil for smoother lists, and fixed bugs to improve performance.'],
+     tags:['Kotlin','Retrofit','REST APIs','LiveData']}
+  ];
+  $('jobs').innerHTML = jobs.map(j => `<article class="card job">
+    <div class="top"><div><h3>${esc(j.role)}</h3><div class="co">${esc(j.co)}</div></div><span class="when${j.now ? ' now' : ''}">${esc(j.when)}</span></div>
+    <ul>${j.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${tags(j.tags)}</article>`).join('');
+
+  // projects
+  const phone = (head, inner) => `<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="30" y="0" width="140" height="250" rx="24" fill="#000" stroke="#2a3550"/><rect x="37" y="7" width="126" height="240" rx="18" fill="#fff"/><rect x="37" y="7" width="126" height="70" rx="18" fill="${head}"/><rect x="37" y="55" width="126" height="22" fill="${head}"/>${inner}</svg>`;
+  const rows = (labels, dots) => labels.map((l, i) => `<rect x="48" y="${90 + i * 34}" width="104" height="26" rx="7" fill="#f2f5fa"/><circle cx="61" cy="${103 + i * 34}" r="6" fill="${dots[i]}"/><text x="74" y="${107 + i * 34}" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#0e1a2b">${l}</text>`).join('');
+  const projects = [
+    {bg:'linear-gradient(135deg,#0e3b5c,#0b5e6b)', k:'Flutter · Android & iOS', t:'Opal Time Card', cats:['Flutter','Firebase'],
+     pic: phone('#2563eb', `<text x="50" y="36" font-family="Inter,sans-serif" font-size="9" fill="#cfe0ff">Time Card</text><text x="50" y="64" font-family="Space Grotesk,sans-serif" font-size="24" font-weight="700" fill="#fff">09:02</text>${rows(['Photo captured','Saved offline','Synced'], ['#2563eb','#f59e0b','#10b981'])}`),
+     d:'Employee attendance app for businesses. Staff clock in and out with a silent photo at each punch; records are stored offline, synced to Firebase and exported to Google Drive every 12 hours.',
+     tags:['Flutter','Firebase','SQLite','Google Drive API','TestFlight']},
+    {bg:'linear-gradient(135deg,#3a1f5c,#5b2a6b)', k:'Kotlin · Android', t:'Lexe Salon', cats:['Kotlin','Firebase'],
+     pic: phone('#111827', `<text x="50" y="40" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700" fill="#fff">Lexe Salon</text><text x="50" y="58" font-family="Inter,sans-serif" font-size="9" fill="#93a1b5">Book a service</text>${rows(['Haircut','Facial','Manicure'], ['#e11d48','#8b5cf6','#22d3ee'])}`),
+     d:'Salon booking and management app. Customers browse services, see prices and book appointments; staff manage bookings and customer data. Won Ignite funding and 2nd place at the Mehran UET project expo.',
+     tags:['Kotlin','MVVM','Firebase']},
+    {bg:'linear-gradient(135deg,#0b4a3a,#14532d)', k:'Android · Hardware', t:'POS hardware integration', cats:['Kotlin','Hardware'],
+     pic: phone('#047857', `<text x="50" y="38" font-family="Inter,sans-serif" font-size="9" fill="#d1fae5">Checkout</text><text x="50" y="64" font-family="Space Grotesk,sans-serif" font-size="20" font-weight="700" fill="#fff">Rs 2,450</text>${rows(['Scanner ready','Printer connected','Cash drawer'], ['#10b981','#22d3ee','#f59e0b'])}`),
+     d:'Connected Android point-of-sale devices to barcode scanners, cash drawers and thermal printers over Bluetooth, Wi-Fi and USB, so cashiers can scan, sell and print receipts without friction.',
+     tags:['Android','Kotlin','Bluetooth','USB']}
+  ];
+  $('proj').innerHTML = projects.map(p => `<article class="card proj" data-cats="${esc(p.cats.join(' '))}">
+    <div class="pic" style="background:${p.bg}">${p.pic}</div>
+    <div class="body"><div class="k">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${tags(p.tags)}</div></article>`).join('');
+
+  $('filters').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('filters').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('#proj .proj').forEach(it => it.classList.toggle('hide', b.dataset.f !== 'all' && !it.dataset.cats.split(' ').includes(b.dataset.f)));
+  });
+
+  // copy email
+  $('copy').addEventListener('click', () => {
+    const done = t => { $('copy').textContent = t; setTimeout(() => $('copy').textContent = 'Copy', 1800); };
+    navigator.clipboard.writeText('mazzharali2002@gmail.com').then(() => done('Copied ✓'), () => done('Copy failed'));
+  });
+
+  // live time-card demo
+  const D = {inAt: null, online: true, log: []};
+  const timers = [];
+  const hm = d => d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+  const pad = n => String(n).padStart(2, '0');
+  const setStep = (id, cls) => { $(id).className = cls || ''; };
+  const renderLog = () => {
+    $('log').innerHTML = D.log.length ? D.log.slice().reverse().map(r =>
+      `<li><span>${esc(r.type)} · ${esc(r.t)}</span><em class="${r.synced ? '' : 'dev'}">${r.synced ? 'Synced' : 'On device'}</em></li>`).join('')
+      : '<li class="empty">No punches yet</li>';
+  };
+  const renderTop = () => {
+    $('dTop').className = 'top' + (D.inAt ? ' in' : '') + (D.online ? '' : ' off');
+    $('dState').textContent = (D.inAt ? 'Clocked in at ' + hm(D.inAt) : 'Not clocked in') + (D.online ? '' : ' · offline');
+    $('punch').textContent = D.inAt ? 'Clock out' : 'Clock in';
+    $('punch').classList.toggle('out', !!D.inAt);
+  };
+  const tick = () => {
+    const now = new Date();
+    $('dClock').textContent = hm(now);
+    $('dDate').textContent = now.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'short'});
+    if (D.inAt) { const s = Math.floor((now - D.inAt) / 1000); $('worked').textContent = `Worked ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`; }
+  };
+  $('punch').addEventListener('click', () => {
+    timers.splice(0).forEach(clearTimeout);
+    ['s1', 's2', 's3'].forEach(s => setStep(s));
+    $('s3t').textContent = 'Synced to the cloud (Firebase)';
+    $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
+    const now = new Date();
+    const rec = {type: D.inAt ? 'Clock out' : 'Clock in', t: hm(now), synced: false};
+    if (D.inAt) { D.inAt = null; $('worked').textContent = 'Shift saved'; } else { D.inAt = now; }
+    D.log.push(rec); renderTop(); renderLog(); tick();
+    timers.push(setTimeout(() => setStep('s1', 'ok'), 350));
+    timers.push(setTimeout(() => setStep('s2', 'ok'), 900));
+    timers.push(setTimeout(() => {
+      if (D.online) { rec.synced = true; setStep('s3', 'ok'); }
+      else { setStep('s3', 'wait'); $('s3t').textContent = 'No internet — waiting to sync'; }
+      renderLog();
+    }, 1500));
+  });
+  $('online').addEventListener('change', e => {
+    D.online = e.target.checked;
+    $('netLbl').textContent = D.online ? 'Internet on' : 'Internet off';
+    const pending = D.log.filter(r => !r.synced);
+    if (D.online && pending.length) timers.push(setTimeout(() => {
+      pending.forEach(r => r.synced = true);
+      setStep('s3', 'ok'); $('s3t').textContent = `Back online — synced ${pending.length} record${pending.length > 1 ? 's' : ''}`;
+      renderLog();
+    }, 700));
+    renderTop();
+  });
+  tick(); setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
